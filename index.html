@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthashastra 2026 — Official Results Portal | IIM Ahmedabad</title>
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #14325c;
+    --gold: #c69a28;
+    --gold-soft: #f7f1de;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #131d2e;
+    --muted: #5a677d;
+    --line: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 36px 24px 44px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .top-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .crest {
+    width: 54px; height: 54px; border-radius: 10px;
+    border: 1.5px solid var(--gold); display: grid; place-items: center;
+    font-family: Georgia, serif; font-weight: 700; font-size: 16px; color: #f6dc8a;
+    background: rgba(255,255,255,0.06);
+  }
+  .brand-title { font-family: Georgia, serif; font-size: 18px; font-weight: 700; }
+  .brand-sub { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #cbd5e1; }
+  .pill {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(246,220,138,0.45);
+    color: #f6dc8a; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  h1 { font-family: Georgia, serif; font-size: 32px; line-height: 1.18; margin-bottom: 8px; }
+  .hero-sub { color: #d6e0ee; max-width: 720px; font-size: 14.5px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px; margin-top: -24px; margin-bottom: 28px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--navy);
+    border-radius: 10px; padding: 16px 18px; box-shadow: 0 6px 18px rgba(11,31,58,0.06);
+  }
+  .stat .v { font-size: 24px; font-weight: 700; color: var(--navy); }
+  .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px; color: var(--muted); }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(11,31,58,0.04);
+  }
+  .panel-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .panel-head h2 { font-family: Georgia, serif; font-size: 20px; color: var(--navy); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; }
+  input, select {
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 13px;
+    background: #fff; color: var(--ink);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: var(--navy); color: #fff; text-align: left; padding: 11px 12px; font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+  th.num, td.num { text-align: right; }
+  td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr.row-click { cursor: pointer; transition: background 0.15s ease; }
+  tr.row-click:hover { background: #f8fafc; }
+  tr.active-row { background: var(--gold-soft); }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: var(--navy); color: #f6dc8a;
+  }
+  .notes-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;
+  }
+  .note-card {
+    border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 10px;
+    padding: 16px; background: #fcfdff;
+  }
+  .note-card.featured { border-left-color: var(--gold); background: #fffdf6; }
+  .note-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .note-name { font-weight: 700; font-size: 15px; color: var(--navy); }
+  .note-score { font-weight: 700; font-size: 13px; color: #8c670d; }
+  .note-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .note-body { font-size: 13px; color: #1e293b; }
+  .breakdown { margin-top: 10px; font-size: 12px; color: #334155; }
+  .bar-wrap { background: #e2e8f0; height: 7px; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+  .bar { height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); }
+  footer {
+    text-align: center; padding: 24px; font-size: 12px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="crest">IIMA</div>
+        <div>
+          <div class="brand-title">Indian Institute of Management Ahmedabad</div>
+          <div class="brand-sub">Strategy &amp; Consulting Club &bull; Results Portal</div>
+        </div>
+      </div>
+      <div class="pill">Arthashastra 2026 &bull; Final Verdict</div>
+    </div>
+    <h1>National Strategy Championship — Official Results</h1>
+    <p class="hero-sub">Verified round-by-round scores, percentile standing, and individual boardroom jury notes for all five finalists.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats">
+    <div class="stat"><div class="v">214</div><div class="k">Total Participants</div></div>
+    <div class="stat"><div class="v">66</div><div class="k">Partner Colleges</div></div>
+    <div class="stat"><div class="v">1,050</div><div class="k">Max Score (3&times;350)</div></div>
+    <div class="stat"><div class="v">#3 &bull; 949</div><div class="k">Shreshth Baid (2nd RU)</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Finalist Leaderboard &amp; Score Breakdown</h2>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Filter by name or city...">
+        <select id="sortSelect">
+          <option value="rank">Sort: Rank (1–5)</option>
+          <option value="final">Sort: Boardroom Final</option>
+          <option value="semi">Sort: Semi-Final</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Participant</th>
+            <th>City / State</th>
+            <th class="num">Prelims</th>
+            <th class="num">Semi-Final</th>
+            <th class="num">Final</th>
+            <th class="num">Total</th>
+            <th class="num">% of Max</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Jury Evaluation Notes — All 5 Finalists</h2>
+      <span style="font-size:12.5px;color:var(--muted);">Click any row above to highlight that candidate</span>
+    </div>
+    <div class="notes-grid" id="notesGrid"></div>
+  </section>
+</main>
+
+<footer>
+  Indian Institute of Management Ahmedabad &bull; Sargam Marg, Vastrapur, Ahmedabad 380015 &bull; Ref: IIMA/SCC/2026/03
+</footer>
+
+<script>
+const finalists = [
+  {
+    rank: 1, label: "Champion", name: "Aarav Mehta", city: "Nashik, Maharashtra",
+    prelims: 330, prelimsNote: "330/350", semi: 322, final: 318, total: 970,
+    note: "Most balanced capital-allocation model across all three stages. Defended working-capital assumptions under aggressive Q&A and priced SKU rationalization cleanly."
+  },
+  {
+    rank: 2, label: "1st Runner-Up", name: "Ishita Rao", city: "Hyderabad, Telangana",
+    prelims: 325, prelimsNote: "325/350", semi: 314, final: 313, total: 952,
+    note: "Standout go-to-market sequencing and distributor incentive design. Minor deduction in the final boardroom for under-weighting secondary freight inflation."
+  },
+  {
+    rank: 3, label: "2nd Runner-Up", name: "Shreshth Baid", city: "Nagaon, Assam",
+    prelims: 350, prelimsNote: "350* (Referral)", semi: 301, final: 298, total: 949,
+    featured: true,
+    note: "Direct Semi-Final entrant via partner-institute referral (full 350 Prelims credit). Strategy for a regional FMCG distributor entering Tier-3 markets stood out for sharp channel-credit discipline and realistic field execution; missed 2nd by 3 points on contingency margins."
+  },
+  {
+    rank: 4, label: "Finalist", name: "Kabir Malhotra", city: "Mumbai, Maharashtra",
+    prelims: 290, prelimsNote: "290/350", semi: 294, final: 287, total: 871,
+    note: "Strong brand-architecture deck and clear retail visibility metrics, though cash-conversion cycle timelines needed tighter sensitivity testing."
+  },
+  {
+    rank: 5, label: "Finalist", name: "Ananya Krishnan", city: "Bhopal, Madhya Pradesh",
+    prelims: 288, prelimsNote: "288/350", semi: 280, final: 288, total: 856,
+    note: "Consistent rebound in the final round with thoughtful rural-stockist onboarding ideas; jury recommended stronger unit-economics guardrails."
+  }
+];
+
+let selectedRank = 3;
+
+function render() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const sort = document.getElementById("sortSelect").value;
+  let rows = finalists.filter(p =>
+    p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q)
+  );
+  if (sort === "final") rows = [...rows].sort((a,b) => b.final - a.final);
+  if (sort === "semi") rows = [...rows].sort((a,b) => b.semi - a.semi);
+
+  const tbody = document.getElementById("leaderboardBody");
+  tbody.innerHTML = rows.map(p => {
+    const pct = ((p.total / 1050) * 100).toFixed(1);
+    const active = p.rank === selectedRank ? "active-row" : "";
+    return `
+      <tr class="row-click ${active}" onclick="selectCandidate(${p.rank})">
+        <td><span class="tag">#0${p.rank}</span></td>
+        <td><strong>${p.name}</strong> <span style="color:#64748b;font-size:12px;">&bull; ${p.label}</span></td>
+        <td>${p.city}</td>
+        <td class="num">${p.prelimsNote}</td>
+        <td class="num">${p.semi}</td>
+        <td class="num">${p.final}</td>
+        <td class="num"><strong>${p.total}</strong></td>
+        <td class="num">${pct}%</td>
+      </tr>
+    `;
+  }).join("");
+
+  const grid = document.getElementById("notesGrid");
+  grid.innerHTML = finalists.map(p => {
+    const pct = Math.round((p.total / 1050) * 1000) / 10;
+    const isSel = p.rank === selectedRank;
+    return `
+      <article class="note-card ${p.featured ? "featured" : ""}" style="${isSel ? "box-shadow:0 0 0 2px #c69a28;" : ""}">
+        <div class="note-top">
+          <div class="note-name">#0${p.rank} ${p.name}</div>
+          <div class="note-score">${p.total} / 1,050 (${pct}%)</div>
+        </div>
+        <div class="note-meta">${p.city} &bull; ${p.label} &bull; Rounds: ${p.prelimsNote} / ${p.semi} / ${p.final}</div>
+        <div class="note-body">${p.note}</div>
+        <div class="breakdown">
+          <div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function selectCandidate(rank) {
+  selectedRank = rank;
+  render();
+}
+
+document.getElementById("searchInput").addEventListener("input", render);
+document.getElementById("sortSelect").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
